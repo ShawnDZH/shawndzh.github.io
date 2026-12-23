@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Shawn Dong's personal site for projects, research, and notes on what I'm learning.">
+  <link rel="canonical" href="https://shawndzh.github.io/">
+  <title>Shawn Dong</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f2;
+      --ink: #1c2724;
+      --muted: #505b55;
+      --green: #214d40;
+      --line: #d8dbd2;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.65 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--green); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .shell { width: min(100% - 3rem, 1040px); margin-inline: auto; }
+    .skip { position: absolute; top: .5rem; left: .5rem; background: white; padding: .5rem .75rem; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+
+    .site-header, .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      padding-block: 1.2rem;
+    }
+
+    .site-header a, .site-footer a { text-decoration: none; }
+    .site-header a:hover, .site-footer a:hover { text-decoration: underline; }
+    .brand { font: 700 1.25rem/1.3 var(--serif); color: var(--ink); }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem clamp(.9rem, 3vw, 2rem); font-size: .9rem; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      min-height: 345px;
+      padding: clamp(1.5rem, 6vw, 4.25rem);
+      background: #183d33;
+      color: #fcfbf3;
+      border-radius: .65rem;
+    }
+
+    .hero-art {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 43%;
+      background:
+        linear-gradient(90deg, #183d33, transparent 60%),
+        repeating-linear-gradient(90deg, transparent 0 27px, #dce5ce1c 27px 28px),
+        repeating-linear-gradient(0deg, transparent 0 27px, #dce5ce1c 27px 28px);
+      pointer-events: none;
+    }
+
+    .hero-art::before, .hero-art::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 61%;
+      width: min(18vw, 240px);
+      aspect-ratio: 1;
+      border: 1px solid #dce5ce55;
+      border-radius: 50%;
+    }
+
+    .hero-art::before { transform: translate(-73%, -50%); }
+    .hero-art::after { transform: translate(-27%, -50%); }
+    h1 {
+      font: 400 clamp(3rem, 8vw, 6.3rem)/1 var(--serif);
+      letter-spacing: -.055em;
+    }
+
+    .hero p {
+      max-width: 33ch;
+      margin-top: 1.1rem;
+      color: #e0e8da;
+      font-size: clamp(1.05rem, 2.05vw, 1.28rem);
+    }
+
+    .hero a {
+      display: inline-flex;
+      align-items: center;
+      gap: .6em;
+      margin-top: 1.65rem;
+      padding: .52rem .88rem;
+      border: 1px solid #a6bcaa;
+      border-radius: .35rem;
+      color: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .hero a:hover { background: #ffffff15; }
+    section { scroll-margin-top: 1.5rem; }
+    h2 { font: 400 clamp(1.9rem, 4vw, 2.5rem)/1.16 var(--serif); letter-spacing: -.035em; }
+    .section-copy { color: var(--muted); max-width: 59ch; }
+
+    .about {
+      display: grid;
+      grid-template-columns: minmax(9.5rem, 1fr) minmax(0, 2.5fr);
+      gap: .75rem 2rem;
+      padding-block: 2.55rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-block: 2.15rem;
+    }
+
+    .work section {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: .9rem;
+      padding: clamp(1.15rem, 3.5vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #fffefa;
+    }
+
+    .work section:target, .about:target { border-color: var(--green); }
+    .work h3 { font-size: 1.05rem; font-weight: 650; }
+    .work a { font-weight: 600; text-decoration-thickness: 1px; }
+    .project p { margin-top: .32rem; }
+    .site-footer { border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
+
+    @media (max-width: 650px) {
+      .shell { width: calc(100% - 2rem); }
+      .hero { min-height: 295px; }
+      .hero-art { opacity: .6; width: 46%; }
+      .hero-art::before, .hero-art::after { width: 110px; }
+      .about, .work { grid-template-columns: 1fr; padding-block: 1.65rem; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell" id="top">
+    <header class="site-header">
+      <a class="brand" href="#top">Shawn Dong</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div>
+          <h1>Shawn Dong</h1>
+          <p>Projects, research, and notes on what I’m learning.</p>
+          <a href="https://github.com/ShawnDZH">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <!-- Add your current role or affiliation and the topics you work on here. -->
+        <p class="section-copy">Hi, I’m Shawn. I use this site to share what I build, what I’m learning, and the ideas I want to explore further.</p>
+      </section>
+
+      <div class="work">
+        <section id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
+          <article class="project">
+            <h3><a href="https://github.com/ShawnDZH/shawndzh.github.io">Personal website <span aria-hidden="true">↗</span></a></h3>
+            <p class="section-copy">The source for this site, built with HTML and CSS and hosted on GitHub Pages.</p>
+          </article>
+          <!-- Add more project articles here. Include what you built and a link to the source or demo. -->
+        </section>
+
+        <section id="research" aria-labelledby="research-title">
+          <h2 id="research-title">Research</h2>
+          <p class="section-copy">I’ll share research notes and published work here as they become available.</p>
+          <!-- Replace the introductory note with research entries when they are ready to share. -->
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>Shawn Dong</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </div>
+</body>
+</html>
